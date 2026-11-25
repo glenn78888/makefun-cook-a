@@ -263,7 +263,7 @@ export function drawPass(ctx, g, t) {
       ctx.fillStyle = '#ffd772';
       ctx.font = '700 15px "Trebuchet MS", system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('PERFECT STACK', PASS.x, PASS.y - PASS.r * 0.62);
+      ctx.fillText('PERFECT STACK', PASS.x, PASS.y - PASS.r * 1.16);
       ctx.textAlign = 'left';
     }
     const pulse = 0.5 + 0.5 * Math.sin(t * 5);
