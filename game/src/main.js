@@ -4,7 +4,8 @@
 // (1-0 for the bins, space to serve, arrows to pick a ticket, R to work another shift).
 
 import { addIngredient, createGame, selectOrder, serve, setupShot, startShift, takeOffHeat, update } from './state.js';
-import { BIN_ORDER, GRILL, HEIGHT, PAN, PASS, PREP, WIDTH, binRect, ticketRect } from './layout.js';
+import { GRILL, HEIGHT, PAN, PASS, PREP, WIDTH, binRect, ticketRect } from './layout.js';
+import { BIN_ORDER } from './recipes.js';
 import { drawBurners, drawLarder, drawPass, drawPrep, drawRoom } from './kitchen.js';
 import { drawBoard, drawResults, drawTitle, drawToast, drawTopBar } from './hud.js';
 import { sfx } from './audio.js';

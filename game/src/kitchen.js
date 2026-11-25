@@ -31,18 +31,18 @@ export function drawRoom(ctx, g, t) {
 
   // A shelf of jars on the left wall.
   ctx.fillStyle = '#6b4a32';
-  ctx.fillRect(36, 372, 218, 12);
+  ctx.fillRect(36, 326, 218, 12);
   ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
-  ctx.fillRect(36, 384, 218, 6);
+  ctx.fillRect(36, 338, 218, 6);
   const jars = ['#c96a3a', '#d9b25c', '#8fae5a'];
   jars.forEach((colour, i) => {
     const x = 62 + i * 68;
     ctx.fillStyle = colour;
-    ctx.fillRect(x, 322, 44, 50);
+    ctx.fillRect(x, 276, 44, 50);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
-    ctx.fillRect(x + 5, 327, 8, 40);
+    ctx.fillRect(x + 5, 281, 8, 40);
     ctx.fillStyle = '#8a6a3a';
-    ctx.fillRect(x - 3, 314, 50, 10);
+    ctx.fillRect(x - 3, 268, 50, 10);
   });
 
   // A window with the night behind it, on the right wall.
@@ -73,21 +73,25 @@ export function drawRoom(ctx, g, t) {
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(PASS.x, 300);
-  ctx.lineTo(PASS.x, 372);
+  ctx.lineTo(PASS.x, 320);
   ctx.stroke();
   ctx.fillStyle = '#3b2f28';
   ctx.beginPath();
-  ctx.moveTo(PASS.x - 46, 396);
-  ctx.lineTo(PASS.x - 20, 366);
-  ctx.lineTo(PASS.x + 20, 366);
-  ctx.lineTo(PASS.x + 46, 396);
+  ctx.moveTo(PASS.x - 46, 348);
+  ctx.lineTo(PASS.x - 20, 318);
+  ctx.lineTo(PASS.x + 20, 318);
+  ctx.lineTo(PASS.x + 46, 348);
   ctx.closePath();
   ctx.fill();
-  const glow = ctx.createRadialGradient(PASS.x, 400, 8, PASS.x, 400, 150);
-  glow.addColorStop(0, 'rgba(255, 214, 140, 0.30)');
+  ctx.fillStyle = '#ffd08a';
+  ctx.beginPath();
+  ctx.ellipse(PASS.x, 348, 44, 8, 0, 0, Math.PI * 2);
+  ctx.fill();
+  const glow = ctx.createRadialGradient(PASS.x, 350, 8, PASS.x, 350, 160);
+  glow.addColorStop(0, 'rgba(255, 214, 140, 0.26)');
   glow.addColorStop(1, 'rgba(255, 214, 140, 0)');
   ctx.fillStyle = glow;
-  ctx.fillRect(PASS.x - 150, 300, 300, 220);
+  ctx.fillRect(PASS.x - 160, 300, 320, 240);
 
   // The counter: a wooden top and a darker front.
   const wood = ctx.createLinearGradient(0, COUNTER_Y, 0, 800);
@@ -245,22 +249,16 @@ export function drawPrep(ctx, g, t) {
   ctx.fillStyle = 'rgba(244, 231, 210, 0.72)';
   ctx.font = '600 13px "Trebuchet MS", system-ui, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('PREP PLATE', cx, PREP.y + PREP.r * 0.82 + 26);
+  ctx.fillText('PREP PLATE', cx, PREP.y + PREP.r * 0.62 + 22);
   ctx.textAlign = 'left';
 }
 
 /** The pass: where a finished dish waits to be handed over. */
 export function drawPass(ctx, g, t) {
-  // The ledge the dish sits on.
-  ctx.fillStyle = '#6b4a32';
-  ctx.fillRect(PASS.x - 150, PASS.y + 96, 300, 16);
-  ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
-  ctx.fillRect(PASS.x - 150, PASS.y + 112, 300, 6);
-
   drawPlate(ctx, PASS.x, PASS.y, PASS.r * 0.86);
   if (g.pass) {
     drawStack(ctx, g.pass.layers, PASS.x, PASS.y, PASS.r * 0.7);
-    drawSteam(ctx, PASS.x, PASS.y - PASS.r * 0.45, t);
+    drawSteam(ctx, PASS.x, PASS.y - PASS.r * 0.9, t);
     if (g.pass.perfect) {
       ctx.fillStyle = '#ffd772';
       ctx.font = '700 15px "Trebuchet MS", system-ui, sans-serif';
@@ -274,6 +272,18 @@ export function drawPass(ctx, g, t) {
     ctx.beginPath();
     ctx.ellipse(PASS.x, PASS.y, PASS.r * 0.95, PASS.r * 0.6, 0, 0, Math.PI * 2);
     ctx.stroke();
+    // A note that the dish is ready to go out.
+    ctx.fillStyle = 'rgba(24, 16, 11, 0.88)';
+    roundRect(ctx, PASS.x - 96, PASS.y + 86, 192, 30, 15);
+    ctx.fill();
+    ctx.strokeStyle = '#ffd772';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = '#ffd772';
+    ctx.font = '700 16px "Trebuchet MS", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('SERVE  (click it)', PASS.x, PASS.y + 107);
+    ctx.textAlign = 'left';
   } else {
     ctx.fillStyle = 'rgba(244, 231, 210, 0.45)';
     ctx.font = '600 13px "Trebuchet MS", system-ui, sans-serif';

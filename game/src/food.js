@@ -282,7 +282,7 @@ export function drawStack(ctx, layers, cx, cy, r) {
 /** The steam rising off a dish that is ready to go out. */
 export function drawSteam(ctx, cx, cy, t) {
   ctx.save();
-  ctx.strokeStyle = 'rgba(255, 248, 235, 0.55)';
+  ctx.strokeStyle = 'rgba(255, 248, 235, 0.38)';
   ctx.lineWidth = 3;
   ctx.lineCap = 'round';
   for (let i = 0; i < 3; i++) {
@@ -290,7 +290,7 @@ export function drawSteam(ctx, cx, cy, t) {
     const phase = t * 1.6 + i * 2.1;
     ctx.beginPath();
     ctx.moveTo(x, cy);
-    ctx.quadraticCurveTo(x + Math.sin(phase) * 12, cy - 22, x + Math.sin(phase + 1.2) * 8, cy - 44);
+    ctx.quadraticCurveTo(x + Math.sin(phase) * 14, cy - 20, x + Math.sin(phase + 1.2) * 9, cy - 40);
     ctx.stroke();
   }
   ctx.restore();
