@@ -23,6 +23,7 @@ const SHOTS = [
   { name: '01-cover.png', shot: 1, size: [1280, 800] },
   { name: '02-assembly.png', shot: 2, size: [1280, 800] },
   { name: '03-serve.png', shot: 3, size: [1280, 800] },
+  { name: '04-results.png', shot: 4, size: [1280, 800] },
 ];
 
 const MIME = {

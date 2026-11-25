@@ -325,6 +325,24 @@ export function accuracy(g) {
  */
 export function setupShot(g, shot) {
   g.screen = 'play';
+  if (shot === 4) {
+    // The end of a shift, for the maker's last screenshot.
+    g.screen = 'results';
+    g.time = 0;
+    g.score = 1680;
+    g.served = 9;
+    g.perfect = 5;
+    g.wrong = 2;
+    g.lost = 1;
+    g.streak = 0;
+    g.bestStreak = 7;
+    g.bestDish = 'Night Melt';
+    g.orders = [];
+    g.plate = [];
+    g.pass = null;
+    g.burners = { grill: null, pan: null };
+    return;
+  }
   g.time = shot === 1 ? 47 : shot === 2 ? 33 : 18;
   g.score = shot === 1 ? 640 : shot === 2 ? 915 : 1240;
   g.served = shot === 1 ? 4 : shot === 2 ? 6 : 8;
