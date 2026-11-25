@@ -146,11 +146,11 @@ function ticket(ctx, rect, order, isActive, t) {
   ctx.fillStyle = order.state === 'plated' ? '#6f9a5a' : colour;
   roundRect(ctx, bx, rect.y + rect.h - 34, Math.max(6, bw * ratio), 14, 7);
   ctx.fill();
+  // The seconds the customer will wait, at the left end of the line above the bar.
   ctx.fillStyle = '#5c4433';
   ctx.font = '600 11px "Trebuchet MS", system-ui, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText(`${Math.ceil(Math.max(0, order.remaining))}s`, rect.x + rect.w - 16, rect.y + rect.h - 44);
   ctx.textAlign = 'left';
+  ctx.fillText(`${Math.ceil(Math.max(0, order.remaining))}s`, rect.x + 16, rect.y + rect.h - 44);
 
   if (order.state === 'plated') {
     ctx.save();
